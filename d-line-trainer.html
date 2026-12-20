@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>D-Line Trainer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:18px}
+main{width:min(100%,440px);display:flex;flex-direction:column;gap:16px;text-align:center}
+h1{font-size:25px;margin:0}.sub{color:#aab6c8;font-size:13px}
+#signal{height:260px;border-radius:22px;background:#48515e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 30px #0005}
+#word{font-size:48px;font-weight:900}#hint{font-size:17px}
+button{border:0;border-radius:14px;padding:18px;font-size:17px;font-weight:900;background:#e6edf7;color:#101827}
+button:disabled{opacity:.55}
+.stats{display:flex;justify-content:space-between;color:#cbd5e1;font-size:14px}
+.rules{background:#1d2939;border-radius:15px;padding:15px;text-align:left;line-height:1.8;font-size:14px}
+small{color:#aab6c8}
+</style>
+</head>
+<body>
+<main>
+<h1>🏈 D-LINE REACTION TRAINER</h1>
+<div class="sub">Réaction • Départ • Discipline</div>
+<section id="signal" aria-live="assertive">
+<div id="word">PRÊT ?</div><div id="hint">Appuie pour commencer</div>
+</section>
+<div id="status">Ramène ton traîneau et place-toi avant de lancer.</div>
+<button id="ready">PRÊT – PROCHAIN SIGNAL</button>
+<div class="stats"><span>Signaux reçus</span><strong id="count">0</strong></div>
+<div class="rules"><b>Règles</b><br>🟢 Vert : pars et pousse ton traîneau.<br>🔴 Rouge : reste immobile, aucun départ.<br><small>Après chaque signal, appuie toi-même sur le bouton quand tu es prêt pour le prochain.</small></div>
+<button id="reset" style="background:#263449;color:white">Réinitialiser</button>
+<small>Utilise l'application dans un endroit dégagé. Garde ton téléphone bien visible, sans le tenir pendant l'exercice.</small>
+</main>
+<script>
+const signal=document.getElementById('signal'),word=document.getElementById('word'),hint=document.getElementById('hint'),status=document.getElementById('status'),ready=document.getElementById('ready'),count=document.getElementById('count'),reset=document.getElementById('reset');
+let total=0,waiting=false,timer;
+ready.addEventListener('click',()=>{
+ if(waiting)return;
+ waiting=true;ready.disabled=true;ready.textContent='ATTENDS...';
+ signal.style.background='#48515e';word.textContent='PRÉPARE-TOI';hint.textContent='Le signal arrive bientôt';status.textContent='Reste prêt…';
+ timer=setTimeout(()=>{
+  const green=Math.random()<.5;total++;count.textContent=total;
+  signal.style.background=green?'#16833d':'#c62828';
+  word.textContent=green?'VERT':'ROUGE';hint.textContent=green?'GO !':'STOP !';
+  status.textContent=green?'Pousse ton traîneau !':'Ne pars surtout pas !';
+  ready.disabled=false;ready.textContent='PRÊT – PROCHAIN SIGNAL';waiting=false;
+ },2000+Math.random()*3000);
+});
+reset.addEventListener('click',()=>{
+ clearTimeout(timer);waiting=false;total=0;count.textContent='0';ready.disabled=false;ready.textContent='PRÊT – PROCHAIN SIGNAL';
+ signal.style.background='#48515e';word.textContent='PRÊT ?';hint.textContent='Appuie pour commencer';status.textContent='Ramène ton traîneau et place-toi avant de lancer.';
+});
+</script>
+</body></html>
